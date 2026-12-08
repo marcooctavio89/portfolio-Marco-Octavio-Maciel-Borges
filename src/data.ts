@@ -7,7 +7,7 @@ export const profile = {
   name: "Marco Octavio Maciel Borges",
   email: "marcooctavio89@gmail.com",
   github: "https://github.com/marcooctavio89",
-  linkedin: "https://www.linkedin.com",
+  linkedin: "https://www.linkedin.com/in/marco-octavio-maciel-borges-24aa082b4",
   location: "Barcelona, España",
   bio: "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIX). Especializado en el despliegue y hardening de infraestructuras Linux y Windows Server, auditoría y análisis de paquetes con Wireshark, monitorización centralizada con la pila ELK y automatización de procesos mediante Bash y Python.",
   roles: [

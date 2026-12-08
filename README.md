@@ -43,4 +43,4 @@ npm run deploy   # publica dist/ en la rama gh-pages
 
 ---
 
-[GitHub](https://github.com/marcooctavio89) · [marcooctavio89@gmail.com](mailto:marcooctavio89@gmail.com)
+[GitHub](https://github.com/marcooctavio89) · [LinkedIn](https://www.linkedin.com/in/marco-octavio-maciel-borges-24aa082b4) · [marcooctavio89@gmail.com](mailto:marcooctavio89@gmail.com)
