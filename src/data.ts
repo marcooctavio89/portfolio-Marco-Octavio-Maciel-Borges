@@ -150,7 +150,7 @@ export const projects = [
       "Definición de reglas de alerta temprana frente a escaladas de privilegios y patrones anómalos."
     ],
     tech: ["Elasticsearch 8", "Kibana", "Winlogbeat", "Ubuntu Server", "Syslog", "SIEM Architecture"],
-    terminalSnippet: "$ curl -X GET 'https://localhost:9200/_cluster/health?pretty'\n{\n  'cluster_name' : 'secops-cluster',\n  'status' : 'green',\n  'number_of_nodes' : 3,\n  'active_shards' : 24\n}"
+    terminalSnippet: "$ curl -X GET 'https://localhost:9200/_cluster/health?pretty'\n{\n  'cluster_name' : 'secops-cluster',\n  'status' : 'green',\n  'number_of_nodes' : 1,\n  'active_shards' : 12\n}"
   }
 ];
 
