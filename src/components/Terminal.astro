@@ -1,6 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
-const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', 'status', 'cv', 'clear'];
+const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', 'cv', 'clear'];
 ---
 
 <section id="terminal" class="term-section">
@@ -54,7 +54,6 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
       row('contact', 'Canales de contacto y redes'),
       row('github', 'Abre el perfil de GitHub en otra pestaña'),
       row('cv', 'Descarga el currículum en PDF'),
-      row('status', 'Diagnóstico y telemetría de servicios'),
       row('clear', 'Limpia la pantalla'),
     ].join('\n'),
 
@@ -77,7 +76,7 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
       row('P-02', 'Análisis de tráfico: Wireshark sobre FTP/HTTP en Metasploitable', 6),
       row('P-03', 'Active Directory & Samba AD: dominio, GPO y roles FSMO', 6),
       row('P-04', 'SIEM centralizado: Elasticsearch 8, Kibana y Winlogbeat en Ubuntu', 6),
-      '<span class="t-dim">Detalle completo en la sección <a href="#proyectos">§ 02</a>.</span>',
+      '<span class="t-dim">Código y documentación: <a href="https://github.com/marcooctavio89/python_y_ciberseguridad" target="_blank" rel="noopener">github.com/marcooctavio89/python_y_ciberseguridad</a></span>',
     ].join('\n'),
 
     languages: [
@@ -93,12 +92,6 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
       row('perfil', 'Administrador de Sistemas, Redes y Ciberseguridad', 8),
     ].join('\n'),
 
-    status: [
-      '[SYSTEM]    Node Status ............ <span class="t-hi">HEALTHY / ALL SERVICES UP</span>',
-      '[SYSADMIN]  Linux / Windows Domain . <span class="t-hi">SYNCHRONIZED</span>',
-      '[SECURITY]  IDS/IPS & Log Parser ... <span class="t-hi">MONITORING</span>',
-      '[SIEM]      Elasticsearch Cluster .. <span class="t-prompt">GREEN (3 NODES)</span>',
-    ].join('\n'),
 
     github: () => {
       window.open('https://github.com/marcooctavio89', '_blank', 'noopener');

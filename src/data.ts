@@ -96,7 +96,7 @@ export const projects = [
     title: "Script de Auditoría de Logs SSH (auth.log)",
     subtitle: "Detección de Fuerza Bruta & Análisis Forense en Linux",
     status: "AUDITORÍA",
-    githubUrl: "https://github.com/marcooctavio89",
+    githubUrl: "https://github.com/marcooctavio89/python_y_ciberseguridad/tree/main/auth-log-audit",
     description: "Herramienta desarrollada en Python diseñada para parsear e interpretar registros en `/var/log/auth.log` en servidores Ubuntu y Debian. Detecta patrones anómalos de conexión SSH, intentos reiterados de fuerza bruta, usuarios inexistentes y correlación de IPs atacantes.",
     highlights: [
       "Extracción y tokenización de eventos SSH con expresiones regulares de alto rendimiento.",
@@ -105,13 +105,13 @@ export const projects = [
       "Integración opcional con reglas de bloqueo en cortafuegos (iptables / UFW)."
     ],
     tech: ["Python 3", "Regex", "Linux auth.log", "Bash", "Seguridad Defensiva", "Hardening"],
-    terminalSnippet: "$ python3 auth_audit.py -f /var/log/auth.log --threshold 5\n[ALERT] IP 192.168.1.150 excedió límite (47 intentos fallidos para 'root')\n[INFO] Generando informe forense: audit_report_2026.json"
+    terminalSnippet: "$ python3 auth_audit.py -f /var/log/auth.log --threshold 5 --json informe.json\n[ALERT] IP 203.0.113.45 excedió el límite (47 intentos fallidos)\n[CRITICAL] 2001:db8::bad superó el umbral y después inició sesión: deploy\n[INFO] Informe guardado en informe.json"
   },
   {
     title: "Análisis de Tráfico y Vulnerabilidades de Red",
     subtitle: "Laboratorio Práctico con Wireshark & Metasploitable",
     status: "LABORATORIO",
-    githubUrl: "https://github.com/marcooctavio89",
+    githubUrl: "https://github.com/marcooctavio89/python_y_ciberseguridad/tree/main/wireshark-metasploitable",
     description: "Auditoría integral de seguridad en red interna emulada. Inspección profunda de paquetes con Wireshark sobre servicios legacy (FTP, Telnet y HTTP no cifrado) desplegados en entorno vulnerable Metasploitable, documentando riesgos de intercepción y mitigaciones.",
     highlights: [
       "Captura y análisis de flujos TCP/IP completos e identificación de credenciales en texto claro.",
@@ -126,7 +126,7 @@ export const projects = [
     title: "Infraestructura Active Directory & Samba AD",
     subtitle: "Despliegue de Dominio, GPO & Roles FSMO",
     status: "INFRAESTRUCTURA",
-    githubUrl: "https://github.com/marcooctavio89",
+    githubUrl: "https://github.com/marcooctavio89/python_y_ciberseguridad/tree/main/active-directory-samba",
     description: "Diseño y despliegue de una infraestructura de red corporativa centralizada con Windows Server y Samba 4 AD en GNU/Linux. Gestión integral del ciclo de vida de usuarios, directivas de seguridad para endpoints y roles maestros de operaciones (FSMO).",
     highlights: [
       "Configuración de bosques y controladores de dominio redundantes.",
@@ -141,7 +141,7 @@ export const projects = [
     title: "Entorno SIEM Centralizado (Pila ELK)",
     subtitle: "Centralización y Alertas de Seguridad en Ubuntu",
     status: "MONITORIZACIÓN",
-    githubUrl: "https://github.com/marcooctavio89",
+    githubUrl: "https://github.com/marcooctavio89/python_y_ciberseguridad/tree/main/siem-elk",
     description: "Arquitectura de recolección y análisis de logs en tiempo real para visibilidad de seguridad. Despliegue de Elasticsearch 8, Kibana y agentes Winlogbeat en servidores cliente para correlacionar eventos de autenticación, privilegios e integridad.",
     highlights: [
       "Despliegue de nodo Elasticsearch 8 optimizado en Ubuntu Server con autenticación TLS.",

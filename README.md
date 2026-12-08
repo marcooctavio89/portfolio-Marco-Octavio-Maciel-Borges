@@ -10,7 +10,7 @@ Portfolio personal: administración de sistemas, redes y ciberseguridad defensiv
 
 - **Habilidades** por áreas (sistemas y redes, ciberseguridad, SIEM, desarrollo) con nivel y ámbito de uso.
 - **Proyectos y laboratorios**: auditoría de `auth.log`, análisis de tráfico con Wireshark sobre Metasploitable, Active Directory + Samba AD y SIEM con la pila ELK.
-- **Terminal interactiva**: `help`, `whoami`, `skills`, `projects`, `languages`, `contact`, `status`, `cv`, `clear`. Historial con ↑ / ↓.
+- **Terminal interactiva**: `help`, `whoami`, `skills`, `projects`, `languages`, `contact`, `github`, `cv`, `clear`. Historial con ↑ / ↓.
 - **Trayectoria**: prácticas en Fundació Pere Tarrés, CFGS ASIX (Digitech) y CFGM SMR (Salesians Sarrià).
 - **Contacto** con copia del correo y formulario que abre tu cliente de correo.
 
