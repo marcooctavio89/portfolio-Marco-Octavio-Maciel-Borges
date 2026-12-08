@@ -61,7 +61,7 @@ export const skillCategories = [
     badge: "VISIBILIDAD",
     description: "Recolección centralizada, ingesta masiva de registros, telemetría y cuadros de mando interactivos para alerta temprana.",
     skills: [
-      { name: "Elasticsearch 8", level: "Sólido", tags: ["Índices", "Consultas KQL", "Clustering"] },
+      { name: "Elasticsearch 8", level: "Sólido", tags: ["Índices", "Consultas KQL", "Ingesta de logs"] },
       { name: "Kibana Dashboards", level: "Sólido", tags: ["Visualizaciones", "Mapas", "Alertas"] },
       { name: "Agentes Winlogbeat", level: "Sólido", tags: ["Event Logs", "Windows Security", "Sysmon"] },
       { name: "Logstash / Beats Pipeline", level: "Intermedio", tags: ["Filtros Grok", "Transformación"] },
