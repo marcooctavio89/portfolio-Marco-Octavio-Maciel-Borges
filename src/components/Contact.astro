@@ -1,226 +1,64 @@
 ---
-// Contact.astro — Light design with turquoise and cyan accents
+import SectionHead from './SectionHead.astro';
+import { profile, cvUrl } from '../data';
 ---
 
-<section id="contacto" class="py-20 relative bg-slate-50/50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="space-y-3 mb-16 text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200 text-xs font-semibold text-cyan-700">
-        <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
-        <span class="tracking-wide uppercase">Canal de Contacto</span>
+<section id="contacto" class="section">
+  <div class="wrap section-grid">
+    <SectionHead
+      num="05"
+      title="Contacto"
+      intro="¿Una oferta, un proyecto de infraestructura o una consulta de seguridad? Escríbeme."
+    />
+
+    <div>
+      <div class="label" style="margin-bottom:.75rem">Correo</div>
+      <a class="mail-big" href={`mailto:${profile.email}`}>{profile.email}</a>
+
+      <div class="contact-grid">
+        <ul class="contact-links">
+          <li><button type="button" id="copy-email"><span>Copiar correo</span><span class="k" id="copy-state">⧉</span></button></li>
+          <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="k">↗</span></a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="k">↗</span></a></li>
+          <li><a href={cvUrl} download="Marco_Maciel_CV.pdf"><span>Currículum (PDF)</span><span class="k">↓</span></a></li>
+        </ul>
+
+        <form class="form" id="contact-form">
+          <label>
+            <span class="label">Nombre o empresa</span>
+            <input type="text" id="sender-name" required placeholder="Juan Pérez, Tech Corp" />
+          </label>
+          <label>
+            <span class="label">Asunto</span>
+            <input type="text" id="sender-subject" required placeholder="Oferta sysadmin / ASIX" />
+          </label>
+          <label>
+            <span class="label">Mensaje</span>
+            <textarea id="sender-message" rows="4" required placeholder="Hola Marco, he visto tu portfolio y…"></textarea>
+          </label>
+          <button type="submit" class="btn">Abrir en mi correo →</button>
+        </form>
       </div>
-      <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-        Conectemos Profesionalment
-      </h2>
-      <p class="text-slate-500 text-base sm:text-lg">
-        ¿Tienes una propuesta laboral, proyecto de infraestructura o consulta de seguridad? Estoy disponible para incorporarme a equipos técnicos y proyectos de administración de sistemas y redes.
-      </p>
     </div>
-
-    <!-- Contact Cards Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
-      
-      <!-- Direct Contact Methods (Left) -->
-      <div class="lg:col-span-5 space-y-4">
-        
-        <!-- Email Card with 1-click copy -->
-        <div class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/5 transition-all shadow-sm group">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-cyan-700 uppercase tracking-wider">Correo Electrónico</span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          </div>
-          <div class="text-slate-900 font-mono text-sm sm:text-base font-bold break-all mb-4">
-            marcooctavio89@gmail.com
-          </div>
-          <div class="flex items-center gap-2">
-            <a 
-              href="mailto:marcooctavio89@gmail.com" 
-              class="flex-1 text-center py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-white text-xs font-semibold hover:from-cyan-600 hover:to-teal-600 transition-all shadow-sm shadow-cyan-500/20"
-            >
-              Enviar Email
-            </a>
-            <button 
-              id="copy-email-btn"
-              type="button" 
-              class="py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 hover:text-cyan-600 hover:border-cyan-300 font-mono text-xs transition-colors flex items-center gap-1.5"
-              title="Copiar dirección"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/></svg>
-              <span id="copy-text">Copiar</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- GitHub Profile Card -->
-        <a 
-          href="https://github.com/marcooctavio89" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="block p-6 rounded-2xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/5 transition-all shadow-sm group"
-        >
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Repositorio GitHub</span>
-            <span class="text-slate-400 group-hover:text-cyan-600 transition-colors">↗</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800 group-hover:text-cyan-600 group-hover:bg-cyan-50 transition-colors">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-900 font-bold font-mono text-sm">github.com/marcooctavio89</div>
-              <div class="text-slate-500 text-xs">Scripts en Python, configuraciones y proyectos ASIX</div>
-            </div>
-          </div>
-        </a>
-
-        <!-- LinkedIn Card -->
-        <a 
-          href="https://www.linkedin.com" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          class="block p-6 rounded-2xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/5 transition-all shadow-sm group"
-        >
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">LinkedIn Profile</span>
-            <span class="text-slate-400 group-hover:text-sky-600 transition-colors">↗</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center text-sky-600 group-hover:bg-sky-100 transition-colors">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </div>
-            <div>
-              <div class="text-slate-900 font-bold text-sm">Marco Octavio Maciel Borges</div>
-              <div class="text-slate-500 text-xs">Conecta profesionalmente en LinkedIn</div>
-            </div>
-          </div>
-        </a>
-
-        <!-- Download CV Card -->
-        <a 
-          href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/Marco_Maciel_CV.pdf`} 
-          download="Marco_Maciel_CV.pdf"
-          class="block p-5 rounded-2xl bg-cyan-50/60 border border-cyan-200/80 hover:bg-cyan-100/50 hover:border-cyan-300 transition-all group"
-        >
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="p-2.5 rounded-xl bg-white text-cyan-600 shadow-sm">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              </span>
-              <div>
-                <div class="text-cyan-800 font-semibold text-sm">Descargar Currículum (PDF)</div>
-                <div class="text-cyan-600/80 text-xs font-mono">Marco_Maciel_CV.pdf</div>
-              </div>
-            </div>
-            <span class="text-cyan-600 font-bold text-sm">↓</span>
-          </div>
-        </a>
-
-      </div>
-
-      <!-- Quick Message Form (Right) -->
-      <div class="lg:col-span-7">
-        <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
-          <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-100">
-            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span> Redactar Mensaje Directo
-            </h3>
-            <span class="text-xs font-medium text-slate-400">Vía Mailto</span>
-          </div>
-
-          <form id="contact-form" class="space-y-4">
-            <div>
-              <label for="sender-name" class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">
-                Tu Nombre o Empresa:
-              </label>
-              <input 
-                type="text" 
-                id="sender-name" 
-                required 
-                placeholder="Ej. Juan Pérez (Tech Corp)" 
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/10 transition-all font-sans"
-              />
-            </div>
-
-            <div>
-              <label for="sender-subject" class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">
-                Asunto:
-              </label>
-              <input 
-                type="text" 
-                id="sender-subject" 
-                required 
-                placeholder="Oportunidad Sysadmin / ASIX / Ciberseguridad" 
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/10 transition-all font-sans"
-              />
-            </div>
-
-            <div>
-              <label for="sender-message" class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">
-                Mensaje:
-              </label>
-              <textarea 
-                id="sender-message" 
-                rows="4" 
-                required 
-                placeholder="Hola Marco, he visto tu portfolio y me gustaría conversar sobre..." 
-                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-sm focus:outline-none focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-500/10 transition-all font-sans"
-              ></textarea>
-            </div>
-
-            <button 
-              type="submit" 
-              class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-white font-semibold text-sm hover:from-cyan-600 hover:to-teal-600 transition-all shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2"
-            >
-              <span>Generar y Enviar Correo</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </form>
-
-        </div>
-      </div>
-
-    </div>
-
   </div>
 </section>
 
 <script>
-  // Copy Email handler
-  const copyBtn = document.getElementById('copy-email-btn');
-  const copyText = document.getElementById('copy-text');
-  const emailToCopy = 'marcooctavio89@gmail.com';
-
-  copyBtn?.addEventListener('click', async () => {
+  const email = 'marcooctavio89@gmail.com';
+  const state = document.getElementById('copy-state');
+  document.getElementById('copy-email')?.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(emailToCopy);
-      if (copyText) {
-        copyText.textContent = '¡Copiado!';
-        copyText.classList.add('text-teal-600', 'font-bold');
-      }
-      setTimeout(() => {
-        if (copyText) {
-          copyText.textContent = 'Copiar';
-          copyText.classList.remove('text-teal-600', 'font-bold');
-        }
-      }, 2500);
+      await navigator.clipboard.writeText(email);
+      if (state) { state.textContent = 'copiado'; setTimeout(() => (state.textContent = '⧉'), 2000); }
     } catch {
-      window.prompt('Copia este correo:', emailToCopy);
+      window.prompt('Copia este correo:', email);
     }
   });
 
-  // Mailto Form handler
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
-  contactForm?.addEventListener('submit', (e) => {
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = (document.getElementById('sender-name') as HTMLInputElement)?.value || '';
-    const subject = (document.getElementById('sender-subject') as HTMLInputElement)?.value || 'Contacto Profesional';
-    const message = (document.getElementById('sender-message') as HTMLTextAreaElement)?.value || '';
-
-    const bodyText = `Hola Marco,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0AAtentamente,%0D%0A${encodeURIComponent(name)}`;
-    const mailtoUrl = `mailto:marcooctavio89@gmail.com?subject=${encodeURIComponent(subject)}&body=${bodyText}`;
-    
-    window.location.href = mailtoUrl;
+    const v = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value ?? '';
+    const body = `Hola Marco,\n\n${v('sender-message')}\n\nUn saludo,\n${v('sender-name')}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(v('sender-subject') || 'Contacto')}&body=${encodeURIComponent(body)}`;
   });
 </script>

@@ -1,299 +1,160 @@
 ---
-// Terminal.astro — Dark terminal embedded in light design
+import SectionHead from './SectionHead.astro';
+const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', 'status', 'cv', 'clear'];
 ---
 
-<section id="terminal" class="py-20 relative">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="space-y-3 mb-10 text-center sm:text-left">
-      <div class="flex items-center justify-center sm:justify-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center shadow-md">
-          <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        </div>
-        <div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Consola Interactiva</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Terminal de Comandos
-          </h2>
+<section id="terminal" class="term-section">
+  <div class="wrap section-grid">
+    <SectionHead
+      num="03"
+      title="Terminal"
+      intro="El mismo perfil, desde la línea de comandos. Escribe help o pulsa un comando."
+    />
+
+    <div>
+      <div class="term">
+        <div class="term-bar"><span>marco@secops: ~</span><span>bash</span></div>
+        <div class="term-screen" id="terminal-screen">
+          <div class="t-dim">Último acceso: <span id="t-date"></span> desde portfolio</div>
+          <div class="t-dim" style="margin-bottom:.8rem">Escribe <span class="t-hi">help</span> para ver los comandos disponibles.</div>
+          <div id="terminal-output"></div>
+          <form id="terminal-form" class="term-form" autocomplete="off">
+            <label for="terminal-input" class="t-prompt">marco@secops:~$</label>
+            <input id="terminal-input" type="text" spellcheck="false" aria-label="Comando" />
+          </form>
         </div>
       </div>
-      <p class="text-slate-500 max-w-2xl text-sm sm:text-base sm:ml-[52px]">
-        Emulador de consola bash para inspeccionar el perfil de Marco Octavio Maciel Borges directamente desde la línea de comandos.
-      </p>
+      <div class="chips">
+        {chips.map((c) => <button type="button" class="chip" data-cmd={c}>{c}</button>)}
+      </div>
     </div>
-
-    <!-- Terminal Container (dark inset in light page) -->
-    <div class="rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
-      
-      <!-- Terminal Top Bar -->
-      <div class="bg-slate-800 px-4 py-3 border-b border-slate-700 flex items-center justify-between select-none">
-        <div class="flex items-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-red-400/80 inline-block cursor-pointer hover:bg-red-400 transition-colors" title="Cerrar"></span>
-          <span class="w-3 h-3 rounded-full bg-amber-400/80 inline-block cursor-pointer hover:bg-amber-400 transition-colors" title="Minimizar"></span>
-          <span class="w-3 h-3 rounded-full bg-green-400/80 inline-block cursor-pointer hover:bg-green-400 transition-colors" title="Maximizar"></span>
-          <span class="ml-3 text-slate-400 text-xs hidden sm:inline">bash — marco@portfolio: ~/terminal</span>
-        </div>
-        <div class="flex items-center gap-2 text-[11px] text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-          <span>SSH-2.0-OpenSSH_9.6</span>
-        </div>
-      </div>
-
-      <!-- Terminal Output Screen -->
-      <div id="terminal-screen" class="p-4 sm:p-6 min-h-[340px] max-h-[520px] overflow-y-auto space-y-3 text-slate-300">
-        
-        <!-- Welcome ASCII & Banner -->
-        <div class="text-cyan-400 font-bold text-xs sm:text-sm whitespace-pre leading-tight">
-  __  __                  __  __            _      _ 
- |  \/  |__ _ _ _ __ ___ |  \/  |__ _ __ _ (_)___ | |
- | |\/| / _` | '_/ _/ _ \| |\/| / _` / _| || / -_)| |
- |_|  |_\__,_|_| \__\___/|_|  |_\__,_\__|_|/_\___||_|
-        </div>
-
-        <div class="text-slate-400 text-xs space-y-1 pt-1 pb-2 border-b border-slate-700/60">
-          <p><span class="text-green-400">● HOST:</span> portfolio.marco-maciel.dev</p>
-          <p><span class="text-cyan-400">● KERNEL:</span> Linux 6.8.0-sysadmin-asix x86_64</p>
-          <p class="text-slate-300">
-            Escribe <span class="text-green-400 font-bold">help</span> para consultar los comandos disponibles o utiliza los botones de acceso rápido inferiores.
-          </p>
-        </div>
-
-        <!-- Dynamic Output Stream -->
-        <div id="terminal-output" class="space-y-3"></div>
-
-        <!-- Current Command Input Line -->
-        <form id="terminal-form" class="flex items-center gap-2 pt-1" autocomplete="off">
-          <span class="text-green-400 font-semibold flex-shrink-0">marco@secops:~$</span>
-          <input 
-            type="text" 
-            id="terminal-input" 
-            class="flex-1 bg-transparent text-cyan-400 focus:outline-none font-mono text-xs sm:text-sm caret-cyan-400 border-none p-0"
-            placeholder="escribe un comando (ej: help, whoami, skills)..."
-            spellcheck="false"
-            autocorrect="off"
-            autocapitalize="off"
-          />
-        </form>
-
-      </div>
-
-      <!-- Quick Command Buttons Bar -->
-      <div class="bg-slate-800/80 px-4 py-3 border-t border-slate-700 flex flex-wrap items-center gap-2 text-xs">
-        <span class="text-slate-500 font-mono text-[11px] mr-1 hidden sm:inline">Accesos directos:</span>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-green-400 hover:text-green-400 text-slate-300 font-mono transition-colors" data-cmd="help">
-          help
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-cyan-400 hover:text-cyan-400 text-slate-300 font-mono transition-colors" data-cmd="whoami">
-          whoami
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-cyan-400 hover:text-cyan-400 text-slate-300 font-mono transition-colors" data-cmd="skills">
-          skills
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-cyan-400 hover:text-cyan-400 text-slate-300 font-mono transition-colors" data-cmd="projects">
-          projects
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-cyan-400 hover:text-cyan-400 text-slate-300 font-mono transition-colors" data-cmd="languages">
-          languages
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-cyan-400 hover:text-cyan-400 text-slate-300 font-mono transition-colors" data-cmd="contact">
-          contact
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-green-400 hover:text-green-400 text-slate-300 font-mono transition-colors" data-cmd="github">
-          github
-        </button>
-        <button type="button" class="cmd-chip px-2.5 py-1 rounded-lg bg-slate-700/50 border border-slate-600 hover:border-red-400 hover:text-red-400 text-slate-400 font-mono transition-colors ml-auto" data-cmd="clear">
-          clear
-        </button>
-      </div>
-
-    </div>
-
   </div>
 </section>
 
-<!-- Terminal Logic Client Script -->
 <script>
-  const terminalForm = document.getElementById('terminal-form') as HTMLFormElement | null;
-  const terminalInput = document.getElementById('terminal-input') as HTMLInputElement | null;
-  const terminalOutput = document.getElementById('terminal-output');
-  const terminalScreen = document.getElementById('terminal-screen');
-  const cmdChips = document.querySelectorAll('.cmd-chip');
+  import { cvUrl } from '../data';
 
-  const history: string[] = [];
-  let historyIndex = -1;
+  const form = document.getElementById('terminal-form') as HTMLFormElement | null;
+  const input = document.getElementById('terminal-input') as HTMLInputElement | null;
+  const output = document.getElementById('terminal-output');
+  const screen = document.getElementById('terminal-screen');
+  const date = document.getElementById('t-date');
+  if (date) date.textContent = new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const row = (k: string, v: string, w = 12) => `<span class="t-hi">${k.padEnd(w)}</span>${v}`;
 
   const commands: Record<string, string | (() => string)> = {
-    help: `
-<div class="text-green-400 font-bold mb-1">COMANDOS DISPONIBLES:</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-  <div><span class="text-cyan-400 font-bold">whoami</span>      - Resumen del perfil profesional</div>
-  <div><span class="text-cyan-400 font-bold">skills</span>      - Matriz de habilidades técnicas</div>
-  <div><span class="text-cyan-400 font-bold">projects</span>    - Casos prácticos y auditorías</div>
-  <div><span class="text-cyan-400 font-bold">languages</span>   - Idiomas y niveles</div>
-  <div><span class="text-cyan-400 font-bold">contact</span>     - Canales de contacto y redes</div>
-  <div><span class="text-cyan-400 font-bold">github</span>      - Abre el repositorio GitHub en nueva pestaña</div>
-  <div><span class="text-cyan-400 font-bold">cv</span>          - Descarga el currículum en PDF</div>
-  <div><span class="text-cyan-400 font-bold">status</span>      - Diagnóstico y telemetría de servicios</div>
-  <div><span class="text-cyan-400 font-bold">clear</span>       - Limpia la pantalla de la terminal</div>
-</div>
-`,
+    help: [
+      '<span class="t-dim">COMANDOS DISPONIBLES</span>',
+      row('whoami', 'Resumen del perfil profesional'),
+      row('skills', 'Matriz de habilidades técnicas'),
+      row('projects', 'Casos prácticos y auditorías'),
+      row('languages', 'Idiomas y niveles'),
+      row('contact', 'Canales de contacto y redes'),
+      row('github', 'Abre el perfil de GitHub en otra pestaña'),
+      row('cv', 'Descarga el currículum en PDF'),
+      row('status', 'Diagnóstico y telemetría de servicios'),
+      row('clear', 'Limpia la pantalla'),
+    ].join('\n'),
 
-    whoami: `
-<div class="p-2 rounded bg-slate-800 border border-slate-700 space-y-1">
-  <div class="text-white font-bold text-sm">Marco Octavio Maciel Borges</div>
-  <div class="text-cyan-400">Técnico en Administración de Sistemas, Redes y Ciberseguridad (ASIX)</div>
-  <div class="text-slate-400 text-xs leading-relaxed">
-    Especialista en infraestructura Linux/Windows Server, auditoría forense con Wireshark, monitorización centralizada con pila ELK y automatización mediante scripts en Python y Bash.
-  </div>
-</div>
-`,
+    whoami: [
+      '<span class="t-hi">Marco Octavio Maciel Borges</span>',
+      'Técnico en Administración de Sistemas, Redes y Ciberseguridad (ASIX)',
+      '<span class="t-dim">Infraestructura Linux/Windows Server, auditoría forense con Wireshark,',
+      'monitorización centralizada con pila ELK y automatización con Python y Bash.</span>',
+    ].join('\n'),
 
-    skills: `
-<div class="space-y-2 text-xs">
-  <div><span class="text-cyan-400 font-bold">SISTEMAS & REDES:</span> Linux (Ubuntu Server, LVM, Bash), Windows Server (Active Directory, GPO, FSMO, Samba AD), DNS (BIND9).</div>
-  <div><span class="text-green-400 font-bold">CIBERSEGURIDAD:</span> Wireshark (análisis paquetes), Nmap, Metasploitable, scripts de auditoría en Python, Hardening (SSH, UFW, Iptables).</div>
-  <div><span class="text-purple-400 font-bold">MONITORIZACIÓN / SIEM:</span> Pila ELK (Elasticsearch 8, Kibana Dashboards, agentes Winlogbeat).</div>
-  <div><span class="text-amber-400 font-bold">DESARROLLO & BD:</span> Python (automatización), PHP, MySQL, Apache, HTML5/CSS3, Git.</div>
-</div>
-`,
+    skills: [
+      row('sistemas', 'Linux (Ubuntu Server, LVM, Bash), Windows Server (AD, GPO, FSMO, Samba AD), DNS (BIND9)'),
+      row('seguridad', 'Wireshark, Nmap, Metasploitable, auditoría en Python, hardening (SSH, UFW, iptables)'),
+      row('siem', 'Pila ELK (Elasticsearch 8, Kibana, Winlogbeat)'),
+      row('desarrollo', 'Python, PHP, MySQL, Apache, HTML5/CSS3, Git'),
+    ].join('\n'),
 
-    projects: `
-<div class="space-y-2 text-xs">
-  <div><span class="text-green-400 font-bold">1. Script Auditoría SSH (auth.log):</span> Detección de ataques de fuerza bruta y parsing forense con Python. <a href="https://github.com/marcooctavio89" target="_blank" class="text-cyan-400 underline">github.com/marcooctavio89</a></div>
-  <div><span class="text-cyan-400 font-bold">2. Análisis Tráfico Red:</span> Laboratorio con Wireshark sobre servicios FTP/Web en entorno Metasploitable.</div>
-  <div><span class="text-purple-400 font-bold">3. Infraestructura Active Directory & Samba AD:</span> Despliegue de controladores de dominio, auditoría GPO y roles FSMO.</div>
-  <div><span class="text-amber-400 font-bold">4. Entorno SIEM Centralizado:</span> Ingesta de eventos con Elasticsearch 8, Kibana y Winlogbeat en Ubuntu.</div>
-</div>
-`,
+    projects: [
+      row('P-01', 'Script de auditoría SSH (auth.log): detección de fuerza bruta con Python', 6),
+      row('P-02', 'Análisis de tráfico: Wireshark sobre FTP/HTTP en Metasploitable', 6),
+      row('P-03', 'Active Directory & Samba AD: dominio, GPO y roles FSMO', 6),
+      row('P-04', 'SIEM centralizado: Elasticsearch 8, Kibana y Winlogbeat en Ubuntu', 6),
+      '<span class="t-dim">Detalle completo en la sección <a href="#proyectos">§ 02</a>.</span>',
+    ].join('\n'),
 
-    languages: `
-<div class="text-xs space-y-1">
-  <div><span class="font-bold text-white">Español:</span> <span class="text-green-400">Nativo / C2</span></div>
-  <div><span class="font-bold text-white">Catalán:</span> <span class="text-green-400">Nativo / C2</span></div>
-  <div><span class="font-bold text-white">Portugués:</span> <span class="text-green-400">Nativo / C2</span></div>
-  <div><span class="font-bold text-white">Inglés:</span> <span class="text-cyan-400 font-semibold">Intermedio B2</span></div>
-</div>
-`,
+    languages: [
+      row('Español', 'Nativo / C2'),
+      row('Catalán', 'Nativo / C2'),
+      row('Portugués', 'Nativo / C2'),
+      row('Inglés', 'Intermedio B2'),
+    ].join('\n'),
 
-    contact: `
-<div class="text-xs space-y-1">
-  <div>📧 <span class="text-slate-400">Email:</span> <a href="mailto:marcooctavio89@gmail.com" class="text-cyan-400 hover:underline font-bold">marcooctavio89@gmail.com</a></div>
-  <div>🐙 <span class="text-slate-400">GitHub:</span> <a href="https://github.com/marcooctavio89" target="_blank" class="text-green-400 hover:underline">https://github.com/marcooctavio89</a></div>
-  <div>💼 <span class="text-slate-400">Perfil:</span> Administrador de Sistemas, Redes y Ciberseguridad</div>
-</div>
-`,
+    contact: [
+      row('email', '<a href="mailto:marcooctavio89@gmail.com">marcooctavio89@gmail.com</a>', 8),
+      row('github', '<a href="https://github.com/marcooctavio89" target="_blank" rel="noopener">github.com/marcooctavio89</a>', 8),
+      row('perfil', 'Administrador de Sistemas, Redes y Ciberseguridad', 8),
+    ].join('\n'),
 
-    status: `
-<div class="font-mono text-xs space-y-1 text-slate-300">
-  <div>[SYSTEM] Node Status: <span class="text-green-400 font-bold">HEALTHY / ALL SERVICES UP</span></div>
-  <div>[SYSADMIN] Linux / Windows Server Domain: <span class="text-cyan-400">SYNCHRONIZED</span></div>
-  <div>[SECURITY] IDS/IPS & Log Parser: <span class="text-green-400">MONITORING</span></div>
-  <div>[SIEM] Elasticsearch Cluster: <span class="text-amber-400">STATUS GREEN (3 NODES)</span></div>
-</div>
-`,
+    status: [
+      '[SYSTEM]    Node Status ............ <span class="t-hi">HEALTHY / ALL SERVICES UP</span>',
+      '[SYSADMIN]  Linux / Windows Domain . <span class="t-hi">SYNCHRONIZED</span>',
+      '[SECURITY]  IDS/IPS & Log Parser ... <span class="t-hi">MONITORING</span>',
+      '[SIEM]      Elasticsearch Cluster .. <span class="t-prompt">GREEN (3 NODES)</span>',
+    ].join('\n'),
 
     github: () => {
-      window.open('https://github.com/marcooctavio89', '_blank');
-      return `<span class="text-cyan-400">Redirigiendo a https://github.com/marcooctavio89 en una nueva pestaña...</span>`;
+      window.open('https://github.com/marcooctavio89', '_blank', 'noopener');
+      return '<span class="t-dim">Abriendo github.com/marcooctavio89 …</span>';
     },
 
     cv: () => {
-      const link = document.createElement('a');
-      link.href = '/Marco_Maciel_CV.pdf';
-      link.download = 'Marco_Maciel_CV.pdf';
-      link.click();
-      return `<span class="text-green-400">Descargando /Marco_Maciel_CV.pdf...</span>`;
+      const a = document.createElement('a');
+      a.href = cvUrl;
+      a.download = 'Marco_Maciel_CV.pdf';
+      a.click();
+      return '<span class="t-dim">Descargando Marco_Maciel_CV.pdf …</span>';
     },
 
-    sudo: `
-<div class="text-red-400 font-bold text-xs">
-  [SECURITY ALERT] marco is not in the sudoers file. This incident will be reported to root.
-</div>
-`,
-
-    clear: () => {
-      if (terminalOutput) terminalOutput.innerHTML = '';
-      return '';
-    }
+    sudo: '<span class="t-err">marco is not in the sudoers file. This incident will be reported.</span>',
   };
 
-  function executeCommand(rawCmd: string) {
-    const cmd = rawCmd.trim().toLowerCase();
-    if (!cmd) return;
+  const history: string[] = [];
+  let hIndex = 0;
 
-    history.push(rawCmd);
-    historyIndex = history.length;
+  function run(raw: string) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd || !output) return;
+    history.push(raw);
+    hIndex = history.length;
 
-    // Render user command line
-    const userLine = document.createElement('div');
-    userLine.className = 'flex items-center gap-2 text-slate-400';
-    userLine.innerHTML = `<span class="text-green-400 font-bold">marco@secops:~$</span> <span class="text-white">${rawCmd}</span>`;
-    terminalOutput?.appendChild(userLine);
+    if (cmd === 'clear') { output.innerHTML = ''; return; }
 
-    // Process output
-    const responseDiv = document.createElement('div');
-    responseDiv.className = 'text-xs text-slate-300 pl-4 py-1';
-
-    if (cmd === 'clear') {
-      commands.clear();
-      if (terminalScreen) terminalScreen.scrollTop = terminalScreen.scrollHeight;
-      return;
-    }
-
-    if (cmd in commands) {
-      const result = commands[cmd];
-      responseDiv.innerHTML = typeof result === 'function' ? result() : result;
-    } else {
-      responseDiv.innerHTML = `
-        <span class="text-red-400 font-mono">bash: comando no encontrado: ${rawCmd}</span>. 
-        Escribe <span class="text-green-400 underline cursor-pointer" onclick="document.querySelector('[data-cmd=help]')?.dispatchEvent(new Event('click'))">help</span> para consultar los comandos válidos.
-      `;
-    }
-
-    terminalOutput?.appendChild(responseDiv);
-
-    if (terminalScreen) {
-      terminalScreen.scrollTop = terminalScreen.scrollHeight;
-    }
+    const line = document.createElement('div');
+    line.innerHTML = `<span class="t-prompt">marco@secops:~$</span> ${esc(raw)}`;
+    const out = document.createElement('div');
+    out.className = 't-out';
+    const name = cmd.split(/\s+/)[0];
+    const res = commands[name];
+    out.innerHTML = res
+      ? (typeof res === 'function' ? res() : res)
+      : `<span class="t-err">bash: ${esc(name)}: comando no encontrado</span>\n<span class="t-dim">Prueba con help.</span>`;
+    output.append(line, out);
+    if (screen) screen.scrollTop = screen.scrollHeight;
   }
 
-  // Handle Form Submit
-  terminalForm?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!terminalInput) return;
-    executeCommand(terminalInput.value);
-    terminalInput.value = '';
+    if (!input) return;
+    run(input.value);
+    input.value = '';
   });
 
-  // Handle Arrow Up / Down History
-  terminalInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (history.length > 0 && historyIndex > 0) {
-        historyIndex--;
-        terminalInput.value = history[historyIndex];
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (historyIndex < history.length - 1) {
-        historyIndex++;
-        terminalInput.value = history[historyIndex];
-      } else {
-        historyIndex = history.length;
-        terminalInput.value = '';
-      }
-    }
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && hIndex > 0) { hIndex--; input.value = history[hIndex]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] ?? ''; e.preventDefault(); }
   });
 
-  // Handle Chips Click
-  cmdChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const cmd = chip.getAttribute('data-cmd');
-      if (cmd) {
-        executeCommand(cmd);
-        if (terminalInput) terminalInput.focus();
-      }
-    });
-  });
+  screen?.addEventListener('click', () => { if (!getSelection()?.toString()) input?.focus({ preventScroll: true }); });
+
+  document.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+    b.addEventListener('click', () => run(b.dataset.cmd ?? ''))
+  );
 </script>

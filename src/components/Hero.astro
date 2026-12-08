@@ -1,231 +1,48 @@
 ---
-// Hero.astro — Clean light design with turquoise accents
+import { profile, cvUrl, base, languages } from '../data';
 ---
 
-<section id="inicio" class="relative pt-16 pb-24 md:pt-24 md:pb-36 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      
-      <!-- Left Column: Presentation & CTA -->
-      <div class="lg:col-span-7 space-y-6">
-        
-        <!-- Status badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-50 border border-cyan-200 text-xs font-medium text-cyan-700">
-          <span class="inline-block w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
-          <span class="font-semibold">Administración de Sistemas &amp; Ciberseguridad</span>
-          <span class="text-cyan-300">|</span>
-          <span class="text-cyan-600">ASIX</span>
-        </div>
+<section id="inicio" class="hero">
+  <div class="wrap">
+    <div class="hero-top label">
+      <span>Sistemas · Redes · Ciberseguridad defensiva</span>
+      <span>{profile.location}</span>
+    </div>
 
-        <!-- Name & Title -->
-        <div class="space-y-3">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900">
-            Marco Octavio <br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-teal-500 to-cyan-500">
-              Maciel Borges
-            </span>
-          </h1>
+    <h1 class="hero-name">
+      Marco Octavio<br />
+      <span class="light">Maciel Borges</span>
+    </h1>
 
-          <!-- Typewriter Effect Container -->
-          <div class="min-h-[2.5rem] flex items-center">
-            <span class="text-cyan-500 font-mono text-lg sm:text-2xl mr-2 font-bold">›</span>
-            <span id="typewriter-text" class="text-slate-700 font-mono text-lg sm:text-2xl font-medium tracking-tight"></span>
-            <span id="typewriter-cursor" class="inline-block w-2.5 h-6 bg-cyan-500 ml-1 animate-pulse rounded-sm"></span>
-          </div>
-        </div>
+    <div class="hero-body">
+      <div>
+        <img class="hero-photo" src={`${base}/marco_foto.jpg`} alt="Retrato de Marco Octavio Maciel Borges" width="1105" height="1423" />
+      </div>
 
-        <!-- Bio Paragraph -->
-        <p class="text-slate-500 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Técnico Superior en <span class="text-slate-800 font-semibold">Administración de Sistemas Informáticos en Red (ASIX)</span>. Especializado en el despliegue y hardening de infraestructuras Linux y Windows Server, auditoría y análisis de paquetes con Wireshark, monitorización centralizada con la pila ELK y automatización de procesos mediante Bash y Python.
+      <div>
+        <p class="hero-bio">
+          Técnico Superior en <strong>Administración de Sistemas Informáticos en Red (ASIX)</strong>.
+          Despliegue y hardening de infraestructuras Linux y Windows Server, análisis de tráfico con Wireshark,
+          monitorización con la pila ELK y automatización con Bash y Python.
         </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <!-- GitHub Action -->
-          <a 
-            href="https://github.com/marcooctavio89" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-white font-semibold text-sm hover:from-cyan-600 hover:to-teal-600 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-cyan-500/25"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>Ver GitHub</span>
-          </a>
-
-          <!-- Download CV Action -->
-          <a 
-            href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/Marco_Maciel_CV.pdf`} 
-            download="Marco_Maciel_CV.pdf" 
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:border-cyan-300 hover:text-cyan-600 hover:bg-cyan-50 transition-all transform hover:-translate-y-0.5 shadow-sm"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-            </svg>
-            <span>Descargar CV</span>
-          </a>
-
-          <!-- Contact Action -->
-          <a 
-            href="#contacto" 
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 text-slate-600 text-sm font-medium hover:border-slate-300 hover:text-slate-800 transition-all"
-          >
-            <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-            <span>Contacto</span>
-          </a>
-        </div>
-
-        <!-- Languages Fast Preview -->
-        <div class="pt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span class="text-slate-400 font-semibold uppercase tracking-wider">Idiomas:</span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm">
-            <span class="font-semibold text-slate-800">Español</span> <span class="text-cyan-600 font-medium">(Nativo)</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm">
-            <span class="font-semibold text-slate-800">Catalán</span> <span class="text-cyan-600 font-medium">(Nativo)</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm">
-            <span class="font-semibold text-slate-800">Portugués</span> <span class="text-cyan-600 font-medium">(Nativo)</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 shadow-sm">
-            <span class="font-semibold text-slate-800">Inglés</span> <span class="text-cyan-600 font-semibold">(B2)</span>
-          </span>
-        </div>
-
-      </div>
-
-      <!-- Right Column: Professional Info Card -->
-      <div class="lg:col-span-5">
-        <div class="relative rounded-2xl bg-white border border-slate-200 p-6 shadow-xl shadow-slate-200/50 group hover:shadow-2xl hover:shadow-cyan-100/50 transition-all duration-300">
-          
-          <!-- Card Header -->
-          <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-teal-400 flex items-center justify-center">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              </div>
-              <span class="font-semibold text-sm text-slate-700">Perfil Profesional</span>
-            </div>
-            <span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Activo
-            </span>
-          </div>
-
-          <!-- Specs -->
-          <div class="space-y-3">
-            
-            <!-- Item 1: Systems -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:bg-cyan-50/50 hover:border-cyan-200 transition-colors">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                  <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
-                  Administración de Sistemas
-                </span>
-                <span class="text-xs font-medium text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded-full">Avanzado</span>
-              </div>
-              <p class="text-slate-500 text-xs">Linux (Ubuntu, LVM, Bash) &amp; Windows Server (AD, GPO, FSMO, Samba)</p>
-            </div>
-
-            <!-- Item 2: Security & Analysis -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:bg-cyan-50/50 hover:border-cyan-200 transition-colors">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                  <svg class="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                  Auditoría &amp; Ciberseguridad
-                </span>
-                <span class="text-xs font-medium text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full">Avanzado</span>
-              </div>
-              <p class="text-slate-500 text-xs">Wireshark (análisis paquetes), Nmap, Metasploitable, Python audit scripts</p>
-            </div>
-
-            <!-- Item 3: SIEM & Monitoring -->
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:bg-cyan-50/50 hover:border-cyan-200 transition-colors">
-              <div class="flex justify-between items-center mb-1">
-                <span class="text-sm font-semibold text-slate-700 flex items-center gap-2">
-                  <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                  Monitorización Centralizada
-                </span>
-                <span class="text-xs font-medium text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full">Sólido</span>
-              </div>
-              <p class="text-slate-500 text-xs">Pila ELK (Elasticsearch 8, Kibana Dashboards, Agentes Winlogbeat)</p>
-            </div>
-
-            <!-- Item 4: Quick Command Line Snippet -->
-            <div class="p-4 rounded-xl bg-slate-900 font-mono text-xs text-slate-300 overflow-x-auto">
-              <div class="text-slate-500"># auth.log security probe:</div>
-              <div class="text-cyan-400">$ python3 parse_auth.py --analyze /var/log/auth.log</div>
-              <div class="text-teal-400 mt-0.5">» 1,420 events scanned | 0 critical alerts active</div>
-            </div>
-
-          </div>
-
-          <!-- Card Footer Status -->
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-            <span class="font-medium">Barcelona, España</span>
-            <span class="text-cyan-600 font-medium">ASIX · 2026</span>
-          </div>
-
+        <div class="actions">
+          <a class="btn" href={cvUrl} download="Marco_Maciel_CV.pdf">Descargar CV <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#contacto">Contactar <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
+      <div class="spec-col">
+        <dl class="spec">
+          <div><dt>Estado</dt><dd><span class="dot"></span>Disponible para incorporarme</dd></div>
+          <div><dt>Formación</dt><dd>CFGS ASIX · Digitech (en curso)<br /><span style="color:var(--muted)">CFGM SMR · Salesians Sarrià</span></dd></div>
+          <div><dt>Prácticas</dt><dd>Soporte N1/N2 · Fundació Pere Tarrés</dd></div>
+          {profile.focus.map((f, i) => (
+            <div><dt>{['Sistemas', 'Seguridad', 'SIEM'][i]}</dt><dd>{f.detail}</dd></div>
+          ))}
+          <div><dt>Idiomas</dt><dd>{languages.map((l) => `${l.lang} ${l.level.includes('Nativo') ? 'nativo' : 'B2'}`).join(' · ')}</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
-
-<!-- Typewriter JavaScript -->
-<script>
-  const roles = [
-    "Administrador de Sistemas & Redes",
-    "Especialista en Seguridad & Hardening",
-    "Auditoría con Wireshark & Nmap",
-    "Monitorización SIEM (Elasticsearch & Kibana)",
-    "Automatización con Python & Bash"
-  ];
-
-  let roleIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  const speed = 75;
-  const deleteSpeed = 35;
-  const delayBetweenWords = 1800;
-
-  const typewriterElement = document.getElementById("typewriter-text");
-
-  function type() {
-    if (!typewriterElement) return;
-    const currentWord = roles[roleIndex];
-
-    if (!isDeleting) {
-      typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
-      charIndex++;
-      if (charIndex === currentWord.length) {
-        isDeleting = true;
-        setTimeout(type, delayBetweenWords);
-        return;
-      }
-      setTimeout(type, speed);
-    } else {
-      typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
-      charIndex--;
-      if (charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        setTimeout(type, 300);
-        return;
-      }
-      setTimeout(type, deleteSpeed);
-    }
-  }
-
-  // Start on DOM ready
-  document.addEventListener("DOMContentLoaded", () => {
-    type();
-  });
-  // Also start directly in case already loaded
-  if (document.readyState === "complete" || document.readyState === "interactive") {
-    type();
-  }
-</script>

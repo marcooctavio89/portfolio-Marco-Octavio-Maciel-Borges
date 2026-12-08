@@ -1,0 +1,11 @@
+---
+interface Props { num: string; title: string; intro?: string }
+const { num, title, intro } = Astro.props;
+---
+<div class="section-head">
+  <div class="sticky">
+    <div class="section-num">§ {num}</div>
+    <h2 class="section-title">{title}</h2>
+    {intro && <p class="section-intro">{intro}</p>}
+  </div>
+</div>
