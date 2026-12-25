@@ -23,7 +23,7 @@ import { skillCategories, languages } from '../data';
           </div>
           <table class="table">
             <thead>
-              <tr><th class="w-name">Tecnología</th><th class="w-level">Nivel</th><th class="col-tags">Ámbito</th></tr>
+              <tr><th scope="col" class="w-name">Tecnología</th><th scope="col" class="w-level">Nivel</th><th scope="col" class="col-tags">Ámbito</th></tr>
             </thead>
             <tbody>
               {cat.skills.map((s) => (
@@ -47,6 +47,9 @@ import { skillCategories, languages } from '../data';
           <p>Capacidad para trabajar y documentar en equipos multiculturales y entornos técnicos internacionales.</p>
         </div>
         <table class="table">
+          <thead class="sr-only">
+            <tr><th scope="col">Idioma</th><th scope="col">Nivel</th></tr>
+          </thead>
           <tbody>
             {languages.map((l) => (
               <tr><td>{l.lang}</td><td class="tags" style="text-align:right">{l.level}</td></tr>

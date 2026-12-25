@@ -9,7 +9,8 @@ export const profile = {
   github: "https://github.com/marcooctavio89",
   linkedin: "https://www.linkedin.com/in/marco-octavio-maciel-borges-24aa082b4",
   location: "Barcelona, España",
-  bio: "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIX). Especializado en el despliegue y hardening de infraestructuras Linux y Windows Server, auditoría y análisis de paquetes con Wireshark, monitorización centralizada con la pila ELK y automatización de procesos mediante Bash y Python.",
+  bio: "Técnico en Sistemas Microinformáticos y Redes (SMR) y estudiante de CFGS en Administración de Sistemas Informáticos en Red (ASIX). Especializado en el despliegue y hardening de infraestructuras Linux y Windows Server, auditoría y análisis de paquetes con Wireshark, monitorización centralizada con la pila ELK y automatización de procesos mediante Bash y Python.",
+  shortRole: "Técnico en SMR y estudiante de CFGS ASIX",
   roles: [
     "Administrador de Sistemas & Redes",
     "Especialista en Seguridad & Hardening",
@@ -135,7 +136,7 @@ export const projects = [
       "Interoperabilidad entre clientes heterogéneos Windows 10/11 y estaciones Linux mediante autenticación Kerberos/LDAP."
     ],
     tech: ["Windows Server", "Active Directory", "GPO", "FSMO Roles", "Samba 4 AD", "DNS/DHCP", "Kerberos"],
-    terminalSnippet: "PS C:\\> Get-ADDomainController -Filter * | Select-Object Name, Forest, Roles\nName      : DC01-SEC\nRoles     : {SchemaMaster, DomainNamingMaster, PDCEmulator, RIDMaster...}\nStatus    : HEALTHY / SYNCHRONIZED"
+    terminalSnippet: "PS C:\\> Get-ADDomainController -Filter * | Select-Object Name, Forest, OperationMasterRoles\nName                 : DC01\nForest               : empresa.local\nOperationMasterRoles : {SchemaMaster, DomainNamingMaster, PDCEmulator, RIDMaster, InfrastructureMaster}"
   },
   {
     title: "Entorno SIEM Centralizado (Pila ELK)",
@@ -150,7 +151,22 @@ export const projects = [
       "Definición de reglas de alerta temprana frente a escaladas de privilegios y patrones anómalos."
     ],
     tech: ["Elasticsearch 8", "Kibana", "Winlogbeat", "Ubuntu Server", "Syslog", "SIEM Architecture"],
-    terminalSnippet: "$ curl -X GET 'https://localhost:9200/_cluster/health?pretty'\n{\n  'cluster_name' : 'secops-cluster',\n  'status' : 'green',\n  'number_of_nodes' : 1,\n  'active_shards' : 12\n}"
+    terminalSnippet: "$ curl --cacert /etc/elasticsearch/certs/http_ca.crt -u elastic 'https://localhost:9200/_cluster/health?pretty'\n{\n  \"cluster_name\" : \"secops-cluster\",\n  \"status\" : \"green\",\n  \"number_of_nodes\" : 1,\n  \"active_shards\" : 12\n}"
+  },
+  {
+    title: "Automatización y Bastionado con systemd",
+    subtitle: "Timers, copias SHA-256, cgroups v2, sandboxing y alertas OnFailure",
+    status: "SISTEMAS",
+    githubUrl: "https://github.com/marcooctavio89/python_y_ciberseguridad/tree/main/systemd-hardening",
+    description: "Sustitución de tareas cron por unidades systemd en Ubuntu Server 24.04 (`srv-lnx-mmb`). Incluye copias comprimidas con verificación SHA-256 y retención de 7 días, monitorización periódica en `journald`, límites de recursos cgroups v2, bastionado de la unidad y notificación automática de fallos.",
+    highlights: [
+      "Temporizadores de calendario (`OnCalendar`, `Persistent=true`) y monótonos (`OnBootSec`, `OnUnitActiveSec`).",
+      "Copias `tar.gz` con hash SHA-256, política de retención y omisión limpia con `ConditionPathIsDirectory`.",
+      "Límites cgroups v2 (`CPUQuota=20%`, `MemoryMax=256M`, `IOWeight=10`) y bastionado (`ProtectSystem=strict`, `NoNewPrivileges=yes`, `PrivateTmp=yes`).",
+      "Plantilla `avis-fallada@.service` disparada por `OnFailure=` y documentado con 6 capturas reales del servidor."
+    ],
+    tech: ["systemd", "Ubuntu Server", "Bash", "cgroups v2", "Hardening", "journald", "SHA-256"],
+    terminalSnippet: "$ systemctl show manteniment-mmb.service -p CPUQuotaPerSecUSec -p MemoryMax -p ProtectSystem -p NoNewPrivileges\nCPUQuotaPerSecUSec=200ms\nMemoryMax=268435456\nProtectSystem=strict\nNoNewPrivileges=yes"
   }
 ];
 

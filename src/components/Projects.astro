@@ -1,6 +1,13 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { projects } from '../data';
+
+const splitInlineCode = (text: string) =>
+  text.split(/(`[^`]+`)/g).map((part) =>
+    part.startsWith('`') && part.endsWith('`')
+      ? { isCode: true, value: part.slice(1, -1) }
+      : { isCode: false, value: part }
+  );
 ---
 
 <section id="proyectos" class="section">
@@ -23,9 +30,19 @@ import { projects } from '../data';
 
           <div class="project-body">
             <div>
-              <p>{p.description.replaceAll('`', '')}</p>
+              <p>
+                {splitInlineCode(p.description).map((seg) =>
+                  seg.isCode ? <code>{seg.value}</code> : seg.value
+                )}
+              </p>
               <ul class="list">
-                {p.highlights.map((h) => <li>{h}</li>)}
+                {p.highlights.map((h) => (
+                  <li>
+                    {splitInlineCode(h).map((seg) =>
+                      seg.isCode ? <code>{seg.value}</code> : seg.value
+                    )}
+                  </li>
+                ))}
               </ul>
             </div>
             <div>

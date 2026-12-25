@@ -17,13 +17,13 @@ import { profile, cvUrl } from '../data';
 
       <div class="contact-grid">
         <ul class="contact-links">
-          <li><button type="button" id="copy-email"><span>Copiar correo</span><span class="k" id="copy-state">⧉</span></button></li>
+          <li><button type="button" id="copy-email" data-email={profile.email}><span>Copiar correo</span><span class="k" id="copy-state" aria-live="polite">⧉</span></button></li>
           <li><a href={profile.github} target="_blank" rel="noopener noreferrer"><span>GitHub</span><span class="k">↗</span></a></li>
           <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="k">↗</span></a></li>
           <li><a href={cvUrl} download="Marco_Maciel_CV.pdf"><span>Currículum (PDF)</span><span class="k">↓</span></a></li>
         </ul>
 
-        <form class="form" id="contact-form">
+        <form class="form" id="contact-form" data-email={profile.email}>
           <label>
             <span class="label">Nombre o empresa</span>
             <input type="text" id="sender-name" required placeholder="Juan Pérez, Tech Corp" />
@@ -44,9 +44,11 @@ import { profile, cvUrl } from '../data';
 </section>
 
 <script>
-  const email = 'marcooctavio89@gmail.com';
+  const copyBtn = document.getElementById('copy-email');
+  const form = document.getElementById('contact-form');
+  const email = copyBtn?.getAttribute('data-email') ?? form?.getAttribute('data-email') ?? '';
   const state = document.getElementById('copy-state');
-  document.getElementById('copy-email')?.addEventListener('click', async () => {
+  copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(email);
       if (state) { state.textContent = 'copiado'; setTimeout(() => (state.textContent = '⧉'), 2000); }
@@ -55,7 +57,7 @@ import { profile, cvUrl } from '../data';
     }
   });
 
-  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value ?? '';
     const body = `Hola Marco,\n\n${v('sender-message')}\n\nUn saludo,\n${v('sender-name')}`;

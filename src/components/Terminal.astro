@@ -1,6 +1,31 @@
 ---
 import SectionHead from './SectionHead.astro';
-const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', 'cv', 'clear'];
+import { profile, skillCategories, projects, languages, cvUrl } from '../data';
+
+const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', 'github', 'cv', 'clear'];
+
+const terminalData = {
+  cvUrl,
+  profile: {
+    name: profile.name,
+    shortRole: profile.shortRole,
+    email: profile.email,
+    github: profile.github,
+    linkedin: profile.linkedin,
+    bio: profile.bio,
+  },
+  skills: skillCategories.map((c) => ({
+    title: c.title,
+    items: c.skills.map((s) => s.name),
+  })),
+  projects: projects.map((p, i) => ({
+    id: `P-${String(i + 1).padStart(2, '0')}`,
+    title: p.title,
+    subtitle: p.subtitle,
+    url: p.githubUrl,
+  })),
+  languages,
+};
 ---
 
 <section id="terminal" class="term-section">
@@ -17,7 +42,7 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
         <div class="term-screen" id="terminal-screen">
           <div class="t-dim">Último acceso: <span id="t-date"></span> desde portfolio</div>
           <div class="t-dim" style="margin-bottom:.8rem">Escribe <span class="t-hi">help</span> para ver los comandos disponibles.</div>
-          <div id="terminal-output"></div>
+          <div id="terminal-output" aria-live="polite" aria-relevant="additions"></div>
           <form id="terminal-form" class="term-form" autocomplete="off">
             <label for="terminal-input" class="t-prompt">marco@secops:~$</label>
             <input id="terminal-input" type="text" spellcheck="false" aria-label="Comando" />
@@ -27,12 +52,22 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
       <div class="chips">
         {chips.map((c) => <button type="button" class="chip" data-cmd={c}>{c}</button>)}
       </div>
+      <script id="terminal-data" type="application/json" set:html={JSON.stringify(terminalData)} />
     </div>
   </div>
 </section>
 
 <script>
-  import { cvUrl } from '../data';
+  type TerminalData = {
+    cvUrl: string;
+    profile: { name: string; shortRole: string; email: string; github: string; linkedin: string; bio: string };
+    skills: { title: string; items: string[] }[];
+    projects: { id: string; title: string; subtitle: string; url: string }[];
+    languages: { lang: string; level: string }[];
+  };
+
+  const dataEl = document.getElementById('terminal-data');
+  const data = dataEl ? (JSON.parse(dataEl.textContent || '{}') as TerminalData) : null;
 
   const form = document.getElementById('terminal-form') as HTMLFormElement | null;
   const input = document.getElementById('terminal-input') as HTMLInputElement | null;
@@ -42,73 +77,64 @@ const chips = ['help', 'whoami', 'skills', 'projects', 'languages', 'contact', '
   if (date) date.textContent = new Date().toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-  const row = (k: string, v: string, w = 12) => `<span class="t-hi">${k.padEnd(w)}</span>${v}`;
+  const row = (k: string, v: string, w = 12) => `<span class="t-hi">${esc(k.padEnd(w))}</span>${v}`;
 
-  const commands: Record<string, string | (() => string)> = {
-    help: [
-      '<span class="t-dim">COMANDOS DISPONIBLES</span>',
-      row('whoami', 'Resumen del perfil profesional'),
-      row('skills', 'Matriz de habilidades técnicas'),
-      row('projects', 'Casos prácticos y auditorías'),
-      row('languages', 'Idiomas y niveles'),
-      row('contact', 'Canales de contacto y redes'),
-      row('github', 'Abre el perfil de GitHub en otra pestaña'),
-      row('cv', 'Descarga el currículum en PDF'),
-      row('clear', 'Limpia la pantalla'),
-    ].join('\n'),
+  const commands: Record<string, string | (() => string)> = data
+    ? {
+        help: [
+          '<span class="t-dim">COMANDOS DISPONIBLES</span>',
+          row('whoami', 'Resumen del perfil profesional'),
+          row('skills', 'Matriz de habilidades técnicas'),
+          row('projects', 'Casos prácticos, laboratorios y código'),
+          row('languages', 'Idiomas y niveles'),
+          row('contact', 'Canales de contacto y redes'),
+          row('github', 'Abre el perfil de GitHub en otra pestaña'),
+          row('cv', 'Descarga el currículum en PDF'),
+          row('clear', 'Limpia la pantalla'),
+        ].join('\n'),
 
-    whoami: [
-      '<span class="t-hi">Marco Octavio Maciel Borges</span>',
-      'Técnico en Administración de Sistemas, Redes y Ciberseguridad (ASIX)',
-      '<span class="t-dim">Infraestructura Linux/Windows Server, auditoría forense con Wireshark,',
-      'monitorización centralizada con pila ELK y automatización con Python y Bash.</span>',
-    ].join('\n'),
+        whoami: [
+          `<span class="t-hi">${esc(data.profile.name)}</span>`,
+          esc(data.profile.shortRole),
+          `<span class="t-dim">${esc(data.profile.bio)}</span>`,
+        ].join('\n'),
 
-    skills: [
-      row('sistemas', 'Linux (Ubuntu Server, LVM, Bash), Windows Server (AD, GPO, FSMO, Samba AD), DNS (BIND9)'),
-      row('seguridad', 'Wireshark, Nmap, Metasploitable, auditoría en Python, hardening (SSH, UFW, iptables)'),
-      row('siem', 'Pila ELK (Elasticsearch 8, Kibana, Winlogbeat)'),
-      row('desarrollo', 'Python, PHP, MySQL, Apache, HTML5/CSS3, Git'),
-    ].join('\n'),
+        skills: data.skills
+          .map((cat) => row(cat.title, esc(cat.items.join(', ')), 28))
+          .join('\n'),
 
-    projects: [
-      row('P-01', 'Script de auditoría SSH (auth.log): detección de fuerza bruta con Python', 6),
-      row('P-02', 'Análisis de tráfico: Wireshark sobre FTP/HTTP en Metasploitable', 6),
-      row('P-03', 'Active Directory & Samba AD: dominio, GPO y roles FSMO', 6),
-      row('P-04', 'SIEM centralizado: Elasticsearch 8, Kibana y Winlogbeat en Ubuntu', 6),
-      '<span class="t-dim">Código y documentación: <a href="https://github.com/marcooctavio89/python_y_ciberseguridad" target="_blank" rel="noopener">github.com/marcooctavio89/python_y_ciberseguridad</a></span>',
-    ].join('\n'),
+        projects: [
+          ...data.projects.map((p) =>
+            row(p.id, `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> — ${esc(p.subtitle)}`, 6)
+          ),
+          '<span class="t-dim">Código y evidencias: <a href="https://github.com/marcooctavio89/python_y_ciberseguridad" target="_blank" rel="noopener noreferrer">github.com/marcooctavio89/python_y_ciberseguridad</a></span>',
+        ].join('\n'),
 
-    languages: [
-      row('Español', 'Nativo / C2'),
-      row('Catalán', 'Nativo / C2'),
-      row('Portugués', 'Nativo / C2'),
-      row('Inglés', 'Intermedio B2'),
-    ].join('\n'),
+        languages: data.languages.map((l) => row(l.lang, esc(l.level))).join('\n'),
 
-    contact: [
-      row('email', '<a href="mailto:marcooctavio89@gmail.com">marcooctavio89@gmail.com</a>', 8),
-      row('github', '<a href="https://github.com/marcooctavio89" target="_blank" rel="noopener">github.com/marcooctavio89</a>', 8),
-      row('linkedin', '<a href="https://www.linkedin.com/in/marco-octavio-maciel-borges-24aa082b4" target="_blank" rel="noopener">linkedin.com/in/marco-octavio-maciel-borges</a>', 8),
-      row('perfil', 'Administrador de Sistemas, Redes y Ciberseguridad', 8),
-    ].join('\n'),
+        contact: [
+          row('email', `<a href="mailto:${esc(data.profile.email)}">${esc(data.profile.email)}</a>`, 10),
+          row('github', `<a href="${esc(data.profile.github)}" target="_blank" rel="noopener noreferrer">${esc(data.profile.github.replace('https://', ''))}</a>`, 10),
+          row('linkedin', `<a href="${esc(data.profile.linkedin)}" target="_blank" rel="noopener noreferrer">${esc(data.profile.linkedin.replace('https://www.', ''))}</a>`, 10),
+          row('perfil', esc(data.profile.shortRole), 10),
+        ].join('\n'),
 
+        github: () => {
+          window.open(data.profile.github, '_blank', 'noopener,noreferrer');
+          return `<span class="t-dim">Abriendo ${esc(data.profile.github.replace('https://', ''))} …</span>`;
+        },
 
-    github: () => {
-      window.open('https://github.com/marcooctavio89', '_blank', 'noopener');
-      return '<span class="t-dim">Abriendo github.com/marcooctavio89 …</span>';
-    },
+        cv: () => {
+          const a = document.createElement('a');
+          a.href = data.cvUrl;
+          a.download = 'Marco_Maciel_CV.pdf';
+          a.click();
+          return '<span class="t-dim">Descargando Marco_Maciel_CV.pdf …</span>';
+        },
 
-    cv: () => {
-      const a = document.createElement('a');
-      a.href = cvUrl;
-      a.download = 'Marco_Maciel_CV.pdf';
-      a.click();
-      return '<span class="t-dim">Descargando Marco_Maciel_CV.pdf …</span>';
-    },
-
-    sudo: '<span class="t-err">marco is not in the sudoers file. This incident will be reported.</span>',
-  };
+        sudo: '<span class="t-err">marco is not in the sudoers file. This incident will be reported.</span>',
+      }
+    : {};
 
   const history: string[] = [];
   let hIndex = 0;

@@ -10,12 +10,13 @@
   --paper-2: #e8e5dc;
   --ink: #151515;
   --ink-2: #3b3a37;
-  --muted: #74716a;
+  --muted: #5f5c56;
   --rule: #cfcbc0;
-  --accent: #d4430e;
+  --accent: #b5360a;
+  --accent-term: #f06a38;
   --term-bg: #141413;
   --term-fg: #e9e6dd;
-  --term-dim: #8d8a82;
+  --term-dim: #96938a;
 
   --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -32,6 +33,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -40,6 +44,35 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+main { flex: 1; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 50;
+  padding: .6rem .95rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: .8rem;
+  transform: translateY(-200%);
+  transition: transform .15s;
+}
+.skip-link:focus { transform: translateY(0); }
 
 ::selection { background: var(--ink); color: var(--paper); }
 
@@ -258,6 +291,7 @@ a { color: inherit; text-decoration: none; }
 .project .subtitle { color: var(--muted); margin: 0 0 1.75rem; }
 .project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
 .project-body p { margin: 0 0 1.25rem; color: var(--ink-2); }
+.project-body code { font-family: var(--mono); font-size: .86em; background: var(--paper-2); padding: .08rem .32rem; }
 .list { list-style: none; padding: 0; margin: 0; font-size: .92rem; }
 .list li { position: relative; padding: .5rem 0 .5rem 1.6rem; border-top: 1px solid var(--rule); }
 .list li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -301,23 +335,23 @@ a { color: inherit; text-decoration: none; }
 .term-form { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; }
 .term-form input {
   flex: 1; background: transparent; border: 0; outline: 0;
-  color: var(--term-fg); font: inherit; caret-color: var(--accent);
+  color: var(--term-fg); font: inherit; caret-color: var(--accent-term);
 }
-.t-prompt { color: var(--accent); }
+.t-prompt { color: var(--accent-term); }
 .t-dim { color: var(--term-dim); }
 .t-hi { color: #fff; }
 .t-err { color: #ff7b5c; }
 .t-out { padding: .1rem 0 .8rem; color: var(--term-fg); white-space: pre-wrap; }
 .t-out a { text-decoration: underline; text-underline-offset: 3px; }
-.t-out a:hover { color: var(--accent); }
+.t-out a:hover { color: var(--accent-term); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .chip {
   font-family: var(--mono); font-size: .78rem;
   background: transparent; color: var(--term-fg);
-  border: 1px solid #3a3935; padding: .35rem .7rem; cursor: pointer;
+  border: 1px solid #4a4842; padding: .35rem .7rem; cursor: pointer;
   transition: border-color .15s, color .15s;
 }
-.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip:hover { border-color: var(--accent-term); color: var(--accent-term); }
 
 /* ---------- Experiencia ---------- */
 .entry {
@@ -365,7 +399,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 0;
   resize: vertical;
 }
-.form input::placeholder, .form textarea::placeholder { color: #a7a39a; }
+.form input::placeholder, .form textarea::placeholder { color: #66635c; opacity: 1; }
 .form input:focus, .form textarea:focus { outline: 0; border-bottom-color: var(--accent); }
 .form .btn { justify-self: start; cursor: pointer; }
 @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
